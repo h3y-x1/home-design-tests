@@ -7,7 +7,7 @@
 <meta name="description" content="כלים, משחקים וניסויים של יעקב המאירי.">
 <style>
 *{box-sizing:border-box}
-html{margin:0;--sky1:#f7f2e6;--sky2:#e8dfcf;--sky3:#cfc3ad;--ink:#1d1a14;--soft:#6b6254;--accent:#b07f3a;--glass:rgba(255,255,255,.5);--brd:rgba(255,255,255,.7);--planet:#ded3bf;--ring:rgba(120,95,55,.22);--btn:rgba(255,255,255,.55);--shade:rgba(90,70,40,.22);}
+html{margin:0;--sky1:#fbf6ea;--sky2:#e6dcc7;--sky3:#c9bca2;--ink:#1d1a14;--soft:#6b6254;--accent:#b07f3a;--glass:rgba(255,255,255,.5);--brd:rgba(255,255,255,.7);--planet:#ded3bf;--ring:rgba(140,105,50,.4);--btn:rgba(255,255,255,.55);--shade:rgba(90,70,40,.22);}
 html[data-theme="dark"]{--sky1:#060b18;--sky2:#0a1226;--sky3:#04060d;--ink:#eef1f8;--soft:#9aa5bd;--accent:#9dc0ff;--glass:rgba(14,22,42,.55);--brd:rgba(140,175,255,.2);--planet:#0f1830;--ring:rgba(140,180,255,.25);--btn:rgba(18,28,50,.55);--shade:rgba(0,0,0,.55);}
 body{margin:0;min-height:100svh;overflow-x:hidden;font-family:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2) 52%,var(--sky3));transition:background .7s,color .4s}
 .stage{position:fixed;inset:0;overflow:hidden;z-index:0}
@@ -21,10 +21,13 @@ html[data-theme="dark"] .horizon{box-shadow:0 -50px 140px -40px rgba(60,110,255,
 .ring.r1{width:64vmin;height:64vmin;animation:spin1 44s linear infinite}
 .ring.r2{width:88vmin;height:88vmin;animation:spin2 68s linear infinite reverse}
 .ring.r3{width:112vmin;height:112vmin;animation:spin3 96s linear infinite}
-.ring i{position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+.ring i{position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 22px 4px var(--accent)}
 @keyframes spin1{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}@keyframes spin2{from{transform:rotateX(72deg) rotateZ(30deg)}to{transform:rotateX(72deg) rotateZ(390deg)}}@keyframes spin3{from{transform:rotateX(78deg) rotateZ(60deg)}to{transform:rotateX(78deg) rotateZ(420deg)}}
 .ring.r2 i{background:#dfb46a}.ring.r3 i{background:#8ec5c8}
-.sun{position:absolute;left:50%;top:14vh;transform:translateX(-50%);width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffdf5,#ffd79a 55%,#e9a44f);box-shadow:0 0 90px 30px rgba(255,190,110,.45);animation:rise 12s ease-in-out infinite}
+.sun:after{content:"";position:absolute;inset:-56px;border-radius:50%;border:1px solid rgba(255,205,140,.55);animation:pulse 7s ease-in-out infinite}
+.sun:before{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(255,225,180,.75);animation:pulse 5s ease-in-out infinite reverse}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.08);opacity:.35}}
+.sun{position:absolute;left:50%;top:14vh;transform:translateX(-50%);width:126px;height:126px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffdf5,#ffd79a 55%,#e9a44f);box-shadow:0 0 90px 30px rgba(255,190,110,.45);animation:rise 12s ease-in-out infinite}
 html[data-theme="dark"] .sun{background:radial-gradient(circle at 36% 32%,#fdfbf1,#dfe8ff 60%,#a9bde6);box-shadow:0 0 100px 34px rgba(150,185,255,.35)}
 @keyframes rise{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-10px)}}
 
