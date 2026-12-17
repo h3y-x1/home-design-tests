@@ -37,7 +37,7 @@ h1 .x{position:absolute;inset:0;z-index:-1;color:var(--deep);transform:translate
 .pill span{font-size:11px;letter-spacing:.08em;color:var(--soft)}
 .pill b{font-size:17px;font-variant-numeric:tabular-nums;direction:ltr}
 
-.scene{position:relative;perspective:1200px;padding-top:118px}
+.scene{position:relative;perspective:1200px}
 .cards{position:relative;display:grid;gap:14px;transform-style:preserve-3d}
 .card{position:relative;display:block;padding:20px 22px;border-radius:16px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--edge);box-shadow:0 6px 0 var(--deep),0 30px 50px -30px rgba(0,0,0,.7);transform:rotateY(-9deg) rotateX(4deg) translateZ(var(--z,0px));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.9,.2,1),box-shadow .5s}
 .card:hover{transform:rotateY(0) rotateX(0) translateZ(30px) translateY(-4px);box-shadow:0 10px 0 var(--deep),0 40px 70px -30px rgba(0,0,0,.75)}
@@ -90,7 +90,7 @@ footer.sig{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:18
     <div class="moon-row">
       <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
         <defs><radialGradient id="mg3" cx="34%" cy="28%" r="78%"><stop offset="0%" stop-color="#fffdf3"/><stop offset="65%" stop-color="#e9e2cd"/><stop offset="100%" stop-color="#bdb69f"/></radialGradient></defs>
-        <circle cx="50" cy="50" r="46" fill="url(#mg3)" opacity=".18"/><path id="moonLit" fill="url(#mg3)"/>
+        <circle cx="50" cy="50" r="46" fill="#b7ad95" opacity=".35"/><path id="moonLit" fill="url(#mg3)"/>
       </svg>
       <div><b data-moon-name data-he="ירח" data-en="Moon">ירח</b><span data-moon-pct>—</span></div>
     </div>
@@ -98,7 +98,6 @@ footer.sig{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:18
 
   <div class="scene" id="worlds">
     <div class="cards">
-      <svg class="peek" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"><path d="M54 52L52 14L88 36Z"/><path d="M146 52L148 14L112 36Z"/><ellipse cx="100" cy="76" rx="60" ry="48"/><path d="M58 108C28 150 24 214 54 242L146 242C176 214 172 150 142 108Z"/></g><g fill="currentColor"><circle cx="78" cy="72" r="6"/><circle cx="126" cy="72" r="6"/></g><g fill="none" stroke="currentColor" stroke-width="2"><path d="M100 90v6M100 96q-6 6-13 2M100 96q6 6 13 2"/><path d="M60 88L28 80M60 94L28 96M140 88L172 80M140 94L172 96"/></g></svg>
       <a class="card c1" href="#"><span class="k">01</span><b data-he="רעיונות מפוקפקים" data-en="Questionable ideas">רעיונות מפוקפקים</b><span class="d" data-he="ניסויים קטנים וכיפיים" data-en="Small, fun experiments">ניסויים קטנים וכיפיים</span></a>
       <a class="card c2" href="#"><span class="k">02</span><b data-he="הסחת דעת שימושית" data-en="Useful distraction">הסחת דעת שימושית</b><span class="d" data-he="הפסקה של חמש דקות" data-en="A five-minute break">הפסקה של חמש דקות</span></a>
       <a class="card c3" href="https://yaakov3h.neocities.org/ACADEMIC_LANDING" target="_blank" rel="noopener"><span class="k">03</span><b data-he="עניינים רציניים" data-en="Serious matters">עניינים רציניים</b><span class="d" data-he="עבודה, לימודים ומה שביניהם" data-en="Work, study, everything between">עבודה, לימודים ומה שביניהם</span></a>
