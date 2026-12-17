@@ -11,9 +11,10 @@ html{margin:0;--sky1:#f7f2e6;--sky2:#e8dfcf;--sky3:#cfc3ad;--ink:#1d1a14;--soft:
 html[data-theme="dark"]{--sky1:#060b18;--sky2:#0a1226;--sky3:#04060d;--ink:#eef1f8;--soft:#9aa5bd;--accent:#9dc0ff;--glass:rgba(14,22,42,.55);--brd:rgba(140,175,255,.2);--planet:#0f1830;--ring:rgba(140,180,255,.25);--btn:rgba(18,28,50,.55);--shade:rgba(0,0,0,.55);}
 body{margin:0;min-height:100svh;overflow-x:hidden;font-family:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2) 52%,var(--sky3));transition:background .7s,color .4s}
 .stage{position:fixed;inset:0;overflow:hidden;z-index:0}
+.starfield{z-index:0}.horizon{z-index:1}.sun{z-index:2}.orbits{z-index:3}
 .starfield{position:absolute;inset:-20% -10% 40%;background-image:radial-gradient(1.6px 1.6px at 30% 20%,var(--ink) 50%,transparent 51%),radial-gradient(1.4px 1.4px at 72% 36%,var(--ink) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 52% 62%,var(--ink) 50%,transparent 51%),radial-gradient(1.8px 1.8px at 14% 58%,var(--ink) 50%,transparent 51%);background-size:260px 260px,320px 320px,180px 180px,420px 420px;opacity:.35;animation:blink 9s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:.22}50%{opacity:.5}}
-.horizon{position:absolute;left:50%;bottom:-58vmax;width:150vmax;height:150vmax;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 12%,var(--planet) 0%,var(--planet) 58%,var(--sky3) 100%);box-shadow:0 -40px 120px -30px var(--shade),inset 0 30px 90px -20px rgba(255,255,255,.35)}
+.horizon{position:absolute;left:50%;bottom:-96vmax;width:240vmax;height:124vmax;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 12%,var(--planet) 0%,var(--planet) 58%,var(--sky3) 100%);box-shadow:0 -40px 120px -30px var(--shade),inset 0 30px 90px -20px rgba(255,255,255,.35)}
 html[data-theme="dark"] .horizon{box-shadow:0 -50px 140px -40px rgba(60,110,255,.35),inset 0 30px 90px -30px rgba(120,170,255,.18)}
 .orbits{position:absolute;inset:0;display:grid;place-items:center;perspective:900px;pointer-events:none}
 .ring{position:absolute;border:1px solid var(--ring);border-radius:50%;transform-style:preserve-3d}
@@ -23,7 +24,7 @@ html[data-theme="dark"] .horizon{box-shadow:0 -50px 140px -40px rgba(60,110,255,
 .ring i{position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
 @keyframes spin1{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}@keyframes spin2{from{transform:rotateX(72deg) rotateZ(30deg)}to{transform:rotateX(72deg) rotateZ(390deg)}}@keyframes spin3{from{transform:rotateX(78deg) rotateZ(60deg)}to{transform:rotateX(78deg) rotateZ(420deg)}}
 .ring.r2 i{background:#dfb46a}.ring.r3 i{background:#8ec5c8}
-.sun{position:absolute;left:50%;top:16vh;transform:translateX(-50%);width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffdf5,#ffd79a 55%,#e9a44f);box-shadow:0 0 90px 30px rgba(255,190,110,.45);animation:rise 12s ease-in-out infinite}
+.sun{position:absolute;left:50%;top:14vh;transform:translateX(-50%);width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffdf5,#ffd79a 55%,#e9a44f);box-shadow:0 0 90px 30px rgba(255,190,110,.45);animation:rise 12s ease-in-out infinite}
 html[data-theme="dark"] .sun{background:radial-gradient(circle at 36% 32%,#fdfbf1,#dfe8ff 60%,#a9bde6);box-shadow:0 0 100px 34px rgba(150,185,255,.35)}
 @keyframes rise{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-10px)}}
 
@@ -65,13 +66,13 @@ h1 em{display:block;font-style:normal;font-weight:300;font-size:.36em;letter-spa
 <body>
 <div class="stage" aria-hidden="true">
   <div class="starfield"></div>
+  <div class="horizon"></div>
   <div class="sun"></div>
   <div class="orbits">
     <div class="ring r1"><i></i></div>
     <div class="ring r2"><i></i></div>
     <div class="ring r3"><i></i></div>
   </div>
-  <div class="horizon"></div>
 </div>
 
 <header class="bar" dir="ltr">
